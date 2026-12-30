@@ -6,9 +6,9 @@ import handicraft_ele from "../assets/images/made_hande_elephant.png";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import VolunteerActivismIcon from "@mui/icons-material/VolunteerActivism";
 
-import homeDecor from "../assets/images/handicraft-home-decor.jpg";
-import woodenCraft from "../assets/images/wooden-craft.jpg";
-import woodenBag from "../assets/images/wooden-bag.jpg";
+// import homeDecor from "../assets/images/handicraft-home-decor.jpg";
+// import woodenCraft from "../assets/images/wooden-craft.jpg";
+// import woodenBag from "../assets/images/wooden-bag.jpg";
 
 // import EastIcon from "@mui/icons-material/East";
 
