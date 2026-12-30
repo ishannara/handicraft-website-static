@@ -239,7 +239,7 @@ export default function CategoryTabs() {
   // const [searchParams] = useSearchParams();
   // const query = (searchParams.get("q") || "").trim().toLowerCase();
   const { slug } = useParams();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const location = useLocation();
   const tabsRef = useRef(null);
 
