@@ -4,7 +4,7 @@ import {
   IconButton,
   Menu,
   MenuItem,
-  Typography,
+  // Typography,
 } from "@mui/material";
 import { useState } from "react";
 import elephant from "../assets/images/elephant.jpg";
@@ -14,9 +14,9 @@ function Profile() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
-  const handleOpenMenu = () => {
-    setOpen(true);
-  };
+  // const handleOpenMenu = () => {
+  //   setOpen(true);
+  // };
 
   const handleCloseMenu = () => {
     setOpen(false);

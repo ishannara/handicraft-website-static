@@ -31,7 +31,7 @@ import {
 
 import RH_logo from "../assets/logos/RH_logo.png";
 import Profile from "../profile/Profile";
-import CategoryTabs from "../muiComponent/CustomTabPanel";
+// import CategoryTabs from "../muiComponent/CustomTabPanel";
 
 const navItems = [
   { title: "Home", id: "home" },

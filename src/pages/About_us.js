@@ -1,12 +1,5 @@
 import React from "react";
-import {
-  Box,
-  Container,
-  Grid,
-  Typography,
-  Button,
-  CardMedia,
-} from "@mui/material";
+import { Box, Grid, Typography, Button, CardMedia } from "@mui/material";
 
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 

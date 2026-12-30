@@ -10,7 +10,7 @@ import homeDecor from "../assets/images/handicraft-home-decor.jpg";
 import woodenCraft from "../assets/images/wooden-craft.jpg";
 import woodenBag from "../assets/images/wooden-bag.jpg";
 
-import EastIcon from "@mui/icons-material/East";
+// import EastIcon from "@mui/icons-material/East";
 
 function Home() {
   const features = [
@@ -32,26 +32,26 @@ function Home() {
     },
   ];
 
-  const categoryItems = [
-    {
-      heading: "FOR YOUR SPACE",
-      title: "Home Decor",
-      description: "Object with a story",
-      image: homeDecor,
-    },
-    {
-      heading: "MADE BY HAND",
-      title: "Wooden Craft",
-      description: "Warm, tactile keepsakes",
-      image: woodenCraft,
-    },
-    {
-      heading: "CARRY THE CRAFT",
-      title: "Wooden Bag",
-      description: "Texture for every day",
-      image: woodenBag,
-    },
-  ];
+  // const categoryItems = [
+  //   {
+  //     heading: "FOR YOUR SPACE",
+  //     title: "Home Decor",
+  //     description: "Object with a story",
+  //     image: homeDecor,
+  //   },
+  //   {
+  //     heading: "MADE BY HAND",
+  //     title: "Wooden Craft",
+  //     description: "Warm, tactile keepsakes",
+  //     image: woodenCraft,
+  //   },
+  //   {
+  //     heading: "CARRY THE CRAFT",
+  //     title: "Wooden Bag",
+  //     description: "Texture for every day",
+  //     image: woodenBag,
+  //   },
+  // ];
 
   return (
     <>
