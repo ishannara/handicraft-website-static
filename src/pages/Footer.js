@@ -47,7 +47,7 @@ function Footer() {
             <Typography variant="body2">
               Email: info@royalhandicraft.com
             </Typography>
-            <Typography variant="body2">Phone: +91 98765 43210</Typography>
+            <Typography variant="body2">Phone: +91 0000000000</Typography>
           </Stack>
         </Grid>
       </Grid>
@@ -57,7 +57,6 @@ function Footer() {
           borderTop: "1px solid rgba(255, 255, 255, 0.2)",
           mt: 3,
           pt: 2,
-          //   py: 2,
           textAlign: "center",
         }}
       >

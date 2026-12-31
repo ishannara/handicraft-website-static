@@ -60,11 +60,10 @@ function Home() {
       {/* First section */}
       <Box
         sx={{
-          bgcolor: "#FFFFF9",
-          minHeight: "90vh", // Poori screen cover karne ke liye
-          // px: 8,
-          mt: 3,
+          bgcolor: "#F5F1E6",
+          minHeight: "90vh",
           px: { xs: 3, md: 9 },
+          py: 3,
           display: "flex",
           alignItems: "center",
         }}
@@ -162,8 +161,8 @@ function Home() {
                 sx={{
                   display: "flex",
                   gap: 1,
-                  my: 8,
-                  width: "58%",
+                  my: 3,
+                  width: "100%",
                   alignItems: "center",
                 }}
               >
@@ -216,13 +215,13 @@ function Home() {
         <Grid size={{ xs: 12 }}>
           <Box
             sx={{
-              mt: 5,
               p: 2,
-              bgcolor: "#ffffcd",
+              bgcolor: "#F1E9D8",
               borderRadius: 2,
               display: "flex",
               justifyContent: "space-around",
               alignItems: "center",
+              gap: 2,
             }}
           >
             {features.map((item) => (
@@ -252,12 +251,12 @@ function Home() {
         </Grid>
       </Grid>
       {/* forth texts section */}
-      <Grid container spacing={2}>
-        <Grid size={12}>
+      <Grid container spacing={2} sx={{ bgcolor: "#FAF8F1" }}>
+        <Grid size={{ xs: 12 }}>
           <Box
             sx={{
-              mt: 7,
-              mb: 5,
+              mt: 5,
+              mb: 2,
               maxWidth: 560,
               mx: "auto",
               px: 2,
@@ -307,8 +306,7 @@ function Home() {
                 fontSize: 15,
                 color: "#666666",
                 lineHeight: 1.7,
-                minWidth: 700,
-                // maxWidth:900,
+                width: "100%",
               }}
             >
               Choose a collection of pieces made to bring warmth and character

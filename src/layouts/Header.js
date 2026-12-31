@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  useNavigate,
-  useLocation,
-  Link,
-  useSearchParams,
-} from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 
 import {
   AppBar,
@@ -31,7 +26,6 @@ import {
 
 import RH_logo from "../assets/logos/RH_logo.png";
 import Profile from "../profile/Profile";
-// import CategoryTabs from "../muiComponent/CustomTabPanel";
 
 const navItems = [
   { title: "Home", id: "home" },
@@ -48,92 +42,88 @@ const categoryItems = [
   { label: "Gift Items", slug: "gift-items" },
 ];
 
-function Header() {
-  const navigate = useNavigate();
-  const location = useLocation();
+const scrollToId = (id) => {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+};
 
+function Header() {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [openSearchbar, setOpenSearchbar] = React.useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const searchValue = searchParams.get("q") || "";
 
   const timerRef = React.useRef(null);
-
   const openMenu = Boolean(anchorEl);
 
-  // Active category
-  const activeCategory = location.pathname.startsWith("/categories");
+  // URL ka ek param badlo, baaki waise hi rahein
+  const updateParam = (key, value) => {
+    setSearchParams(
+      (params) => {
+        if (value) params.set(key, value);
+        else params.delete(key);
+        return params;
+      },
+      { replace: true },
+    );
+  };
 
   // Navigation
-  // const handleNavigation = (id) => {
-  //   // navigate(link);
-  //   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  //   setAnchorEl(null);
-  // };
-
   const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setAnchorEl(null);
+    // menu band hone ke baad scroll
+    setTimeout(() => scrollToId(id), 100);
   };
 
-  // Open menu
-  const handleOpenMenu = (event) => {
-    setAnchorEl(event.currentTarget);
+  const handleOpenMenu = (event) => setAnchorEl(event.currentTarget);
+  const handleCloseMenu = () => setAnchorEl(null);
+
+  const handleCategoryClick = (slug) => {
+    updateParam("tab", slug);
+    scrollToSection("products");
   };
 
-  // Close menu
-  const handleCloseMenu = () => {
-    setAnchorEl(null);
-  };
+  // Search
+  const clearSearchTimer = () => clearTimeout(timerRef.current);
 
-  // Search timer
-  const clearSearchTimer = () => {
-    clearTimeout(timerRef.current);
-  };
-
+  // Khaali search bar 5 second baad band
   const startSearchTimer = () => {
     clearSearchTimer();
-    timerRef.current = setTimeout(() => {
-      setOpenSearchbar(false);
-      setSearchParams("");
-    }, 5000);
+    timerRef.current = setTimeout(() => setOpenSearchbar(false), 5000);
   };
 
-  // Search toggle
   const handleToggleSearch = () => {
     if (openSearchbar) {
       clearSearchTimer();
       setOpenSearchbar(false);
-      setSearchParams("");
+      updateParam("q", "");
     } else {
       setOpenSearchbar(true);
-      startSearchTimer();
+      if (!searchValue) startSearchTimer();
     }
   };
 
-  // Search input
+  // Type karte waqt scroll nahi hoga
   const handleSearchChange = (event) => {
     const value = event.target.value;
-    if (value) {
-      setSearchParams({ q: value }, { replace: true });
-      clearSearchTimer();
-    } else {
-      setSearchParams({}, { replace: true });
-      startSearchTimer();
+    updateParam("q", value);
+
+    if (value) clearSearchTimer();
+    else startSearchTimer();
+  };
+  // Enter dabane par products tak scroll
+  const handleSearchKeyDown = (event) => {
+    if (event.key === "Enter" && searchValue.trim()) {
+      event.target.blur();
+      scrollToId("products");
     }
-    // Result dikhane ke liye products tak scroll
-    document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  // Clear search
   const handleClearSearch = () => {
-    setSearchParams({}, { replace: true });
+    updateParam("q", "");
     startSearchTimer();
   };
 
-  React.useEffect(() => {
-    return () => clearSearchTimer();
-  }, []);
+  React.useEffect(() => clearSearchTimer, []);
 
   return (
     <>
@@ -213,14 +203,13 @@ function Header() {
           <Box
             sx={{
               display: "flex",
-              flex: 1,
-              justifyContent: { xs: "flex-start", md: "center" },
+              // chhoti screen par nav poori nayi line leta hai
+              flex: { xs: "0 0 100%", md: 1 },
+              justifyContent: "center",
               alignItems: "center",
               gap: 1,
               order: { xs: 3, md: 2 },
-              width: { xs: "100%", md: "auto" },
               overflowX: "auto",
-
               "&::-webkit-scrollbar": {
                 display: "none",
               },
@@ -228,40 +217,27 @@ function Header() {
           >
             {navItems.map((item) => (
               <Button
-                key={item.link}
-                // onClick={(event) =>
-                //   item.dropdown
-                //     ? handleOpenMenu(event)
-                //     : handleNavigation(item.link)
-                // }
+                key={item.id}
                 onClick={(event) =>
                   item.dropdown
                     ? handleOpenMenu(event)
                     : scrollToSection(item.id)
                 }
                 sx={{
-                  minWidth: "auto",
                   height: 42,
                   px: 2,
                   flexShrink: 0,
-                  color:
-                    item.dropdown && (openMenu || activeCategory)
-                      ? "#FFFFFF"
-                      : "#00392A",
+                  color: item.dropdown && openMenu ? "#FFFFFF" : "#00392A",
                   backgroundColor:
-                    item.dropdown && (openMenu || activeCategory)
-                      ? "#00392A"
-                      : "transparent",
+                    item.dropdown && openMenu ? "#00392A" : "transparent",
                   textTransform: "none",
                   fontWeight: 600,
                   fontSize: 14,
                   borderRadius: "10px",
                   transition: "all 0.3s ease",
-
                   "&:hover": {
                     backgroundColor: "#00392A",
                     color: "#FFFFFF",
-                    transform: "translateY(-2px)",
                     boxShadow: "0 4px 12px rgba(0, 57, 42, 0.18)",
                   },
                 }}
@@ -305,16 +281,8 @@ function Header() {
               {categoryItems.map((category) => (
                 <MenuItem
                   key={category.slug}
-                  component={Link}
-                  to={`/categories/${category.slug}`}
-                  // onClick={handleCloseMenu}
-                  onClick={() => {
-                    navigate(`/?tab=${category.slug}`);
-                    scrollToSection("products");
-                  }}
-                  selected={
-                    location.pathname === `/categories/${category.slug}`
-                  }
+                  onClick={() => handleCategoryClick(category.slug)}
+                  selected={searchParams.get("tab") === category.slug}
                   sx={{
                     fontSize: 14,
                     fontWeight: 500,
@@ -349,7 +317,7 @@ function Header() {
             sx={{
               display: "flex",
               alignItems: "center",
-              gap: 1.5,
+              gap: 2,
               flexShrink: 0,
               order: { xs: 2, md: 3 },
               ml: { xs: "auto", md: 0 },
@@ -359,17 +327,16 @@ function Header() {
               onClick={handleToggleSearch}
               sx={{
                 color: "#00392A",
-                backgroundColor: "rgba(0, 57, 42, 0.06)",
+                backgroundColor: "rgba(1, 24, 18, 0.06)",
                 transition: "all 0.3s ease",
-
                 "&:hover": {
-                  transform: "translateY(-2px)",
+                  // transform: "translateY(-2px)",
                   backgroundColor: "#00392A",
                   color: "#FFFFFF",
                 },
               }}
             >
-              <SearchIcon />
+              <SearchIcon fontSize="small" />
             </IconButton>
 
             <Profile />
@@ -396,6 +363,7 @@ function Header() {
               variant="outlined"
               value={searchValue}
               onChange={handleSearchChange}
+              onKeyDown={handleSearchKeyDown}
               sx={{
                 "& .MuiOutlinedInput-root": {
                   height: 40,

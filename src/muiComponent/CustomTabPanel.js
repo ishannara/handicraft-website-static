@@ -1,10 +1,4 @@
-import { useEffect, useRef } from "react";
-import {
-  useParams,
-  // useNavigate,
-  useLocation,
-  useSearchParams,
-} from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import {
   Box,
   Tabs,
@@ -16,6 +10,7 @@ import {
   CardContent,
   Typography,
   CardMedia,
+  Rating,
 } from "@mui/material";
 
 import indigoBlueVase from "../assets/images/Indigo-Bloom-Vase_01.jpg";
@@ -26,7 +21,6 @@ import carverLittleElephant from "../assets/images/Carver’s_Little_Elephant_05
 import cinnamonWovenCarryall from "../assets/images/Cinnamon-Woven-Carryall_06.jpg";
 
 import LocalMallIcon from "@mui/icons-material/LocalMall";
-import StarIcon from "@mui/icons-material/Star";
 
 function CustomTabPanel({ children, value, index }) {
   return (
@@ -53,7 +47,7 @@ const categoriesData = [
     category: "homeDecor",
     mainHeading: "HANDMADE HOME DECOR",
     title: "Indigo Bloom Vase",
-    rating: "4.9",
+    rating: "3.8",
     price: 48,
   },
   {
@@ -63,7 +57,7 @@ const categoriesData = [
     category: "woodenCrafts",
     mainHeading: "ARTISAN WOODWORK",
     title: "Carved Safari Set",
-    rating: "4.9",
+    rating: "4.3",
     price: 40,
   },
   {
@@ -73,7 +67,7 @@ const categoriesData = [
     category: "homeDecor",
     mainHeading: "WOVEN STORIES",
     title: "Sundown Market Tote",
-    rating: "4.8",
+    rating: "5",
     price: 38,
   },
   {
@@ -83,7 +77,7 @@ const categoriesData = [
     category: "homeDecor",
     mainHeading: "CLAY & EARTH",
     title: "Terracotta Story Pot",
-    rating: "4.5",
+    rating: "2.5",
     price: 28,
   },
   {
@@ -93,7 +87,7 @@ const categoriesData = [
     category: "woodenCrafts",
     mainHeading: "WOODEN COMPANIONS",
     title: "Carver Little Elephant",
-    rating: "4.9",
+    rating: "4.4",
     price: 58,
   },
   {
@@ -103,7 +97,7 @@ const categoriesData = [
     category: "homeDecor",
     mainHeading: "HERITAGE WEAVE",
     title: "Cinnamon Woven Carryall",
-    rating: "4.2",
+    rating: "4.7",
     price: 78,
   },
 ];
@@ -111,7 +105,20 @@ const categoriesData = [
 // Tabs ka order
 const tabSlugs = ["all", "home-decor", "wooden-craft", "coming-soon"];
 
-// Header menu ka slug -> tab number
+// Dollar ko INR me convert karne ka function
+const convertUsdToInd = (usdAmount, rate = 93.63) => {
+  const inrValue = usdAmount * rate;
+  // Indian format (e.g., ₹9,368) me dikhane ke liye:
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  })
+    .format(inrValue)
+    .replace("₹", "₹ ");
+};
+
+// URL ka ?tab= -> tab number
 const slugToTab = {
   all: 0,
   "home-decor": 1,
@@ -122,14 +129,22 @@ const slugToTab = {
 };
 
 function ProductGrid({ items }) {
+  if (items.length === 0) {
+    return (
+      <Typography sx={{ py: 4, textAlign: "center", color: "#6E6D68" }}>
+        No pieces found.
+      </Typography>
+    );
+  }
+
   return (
-    <Grid container spacing={2}>
+    <Grid container spacing={2} sx={{ bgcolor: "#F3EDE1", p: 2 }}>
       {items.map((item) => (
         <Grid key={item.id} size={{ xs: 12, sm: 6, md: 4 }}>
           <Card
             sx={{
               height: "100%",
-              // m: "auto",
+              bgcolor: "#FFFCF5",
               maxWidth: 700,
               borderRadius: 2,
               overflow: "hidden",
@@ -148,6 +163,7 @@ function ProductGrid({ items }) {
               <CardMedia
                 component="img"
                 height={260}
+                width={260}
                 image={item.image}
                 alt={item.alt}
                 sx={{
@@ -162,8 +178,8 @@ function ProductGrid({ items }) {
                   component="p"
                   sx={{
                     mb: 0.5,
-                    color: "#69A393",
-                    fontSize: 12,
+                    color: "#00392A",
+                    fontSize: 10,
                     fontWeight: 700,
                     letterSpacing: "1.2px",
                   }}
@@ -171,21 +187,45 @@ function ProductGrid({ items }) {
                   {item.mainHeading}
                 </Typography>
 
-                <Typography component="span" sx={{ fontWeight: 600 }}>
+                <Typography
+                  component="span"
+                  sx={{
+                    fontWeight: 700,
+                    color: "#263D32",
+                    fontSize: 23,
+                  }}
+                >
                   {item.title}
                 </Typography>
 
                 <Box
                   sx={{
                     mt: 1,
-                    color: "#9C6B28",
+                    color: "#C18A32",
                     fontSize: 17,
                     display: "flex",
                     alignItems: "center",
-                    gap: 0.1,
+                    gap: 0.3,
                   }}
                 >
-                  <StarIcon fontSize="small" /> {item.rating}
+                  <Rating
+                    value={item.rating} // e.g. 4.5
+                    precision={0.5}
+                    readOnly
+                    size="small"
+                    sx={{
+                      color: "#D4A359", // Royal Golden Stars (handicraft theme ke saath)
+                      "& .MuiRating-iconEmpty": {
+                        color: "#DDD6C5", // Khali star ka soft cream-grey color
+                      },
+                    }}
+                  />{" "}
+                  <Typography
+                    variant="body2"
+                    sx={{ color: "#6E6D68", fontWeight: 600 }}
+                  >
+                    {item.rating}
+                  </Typography>
                 </Box>
 
                 <Box
@@ -195,25 +235,32 @@ function ProductGrid({ items }) {
                     alignItems: "center",
                   }}
                 >
-                  <Typography sx={{ mt: 2, fontWeight: 600 }}>
-                    ${item.price}
+                  <Typography
+                    sx={{
+                      mt: 2,
+                      display: "inline-block",
+                      borderRadius: "10px",
+                      fontWeight: 700,
+                      fontSize: 18,
+                      color: "#00392A",
+                    }}
+                  >
+                    {convertUsdToInd(item.price)}
                   </Typography>
                   <IconButton
                     edge="end"
                     aria-label={`Add ${item.title} to cart`}
                     onClick={() => alert(`${item.title} added to cart`)}
                     sx={{
-                      color: "#fff",
-                      bgcolor: "#033225",
+                      color: "#FFFFFF",
+                      bgcolor: "#00392A",
                       borderRadius: 5,
-                      boxShadow: "0 4px 14px rgba(3, 50, 37, 0.25)",
-                      // Use a spring-like cubic-bezier transition for a lively hover effect.
-                      transition:
-                        "all 0.45s cubic-bezier(0.68, -0.6, 0.32, 1.6)",
+                      boxShadow: "0 4px 14px rgba(0, 57, 42, 0.20)",
+                      transition: "all 0.3s ease",
                       "&:hover": {
-                        transform: "translateY(-3px) scale(1.02)",
-                        bgcolor: "#054735",
-                        boxShadow: "0 16px 28px rgba(3, 50, 37, 0.4)",
+                        transform: "translateY(-3px)",
+                        bgcolor: "#0B513D",
+                        boxShadow: "0 8px 20px rgba(0, 57, 42, 0.30)",
                       },
                     }}
                   >
@@ -236,23 +283,9 @@ function ProductGrid({ items }) {
 }
 
 export default function CategoryTabs() {
-  // const [searchParams] = useSearchParams();
-  // const query = (searchParams.get("q") || "").trim().toLowerCase();
-  const { slug } = useParams();
-  // const navigate = useNavigate();
-  const location = useLocation();
-  const tabsRef = useRef(null);
-
-  const matchesSearch = (item) =>
-    item.title.toLowerCase().includes(value) ||
-    item.mainHeading.toLowerCase().includes(value);
-
   const [searchParams, setSearchParams] = useSearchParams();
+  // Selected tab URL se aata hai
   const value = slugToTab[searchParams.get("tab")] ?? 0;
-
-  const allItems = value
-    ? categoriesData.filter(matchesSearch)
-    : categoriesData;
 
   const handleChange = (_event, newValue) => {
     setSearchParams(
@@ -264,21 +297,13 @@ export default function CategoryTabs() {
     );
   };
 
-  // const handleChange = (_event, newValue) => {
-  //   navigate(`/categories/${tabSlugs[newValue]}`);
-  // };
-
-  // Menu se aane par tabs tak scroll
-  useEffect(() => {
-    if (!slug) return;
-
-    const timer = setTimeout(() => {
-      tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 100);
-
-    return () => clearTimeout(timer);
-  }, [slug, location.key]);
-
+  // Pehle search filter, phir category filter
+  const query = (searchParams.get("q") || "").trim().toLowerCase();
+  const allItems = categoriesData.filter(
+    (item) =>
+      item.title.toLowerCase().includes(query) ||
+      item.mainHeading.toLowerCase().includes(query),
+  );
   const homeDecorItems = allItems.filter(
     (item) => item.category === "homeDecor",
   );
@@ -289,8 +314,7 @@ export default function CategoryTabs() {
   return (
     <Box
       id="products"
-      ref={tabsRef}
-      sx={{ width: "100%", p: 3, mb: 4, scrollMarginTop: "80px" }}
+      sx={{ width: "100%", p: 2, scrollMarginTop: "80px", bgcolor: "#F3EDE1" }}
     >
       <Tabs
         value={value}
@@ -357,7 +381,7 @@ export default function CategoryTabs() {
       </Tabs>
 
       <CustomTabPanel value={value} index={0}>
-        <ProductGrid items={categoriesData} />
+        <ProductGrid items={allItems} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
         <ProductGrid items={homeDecorItems} />

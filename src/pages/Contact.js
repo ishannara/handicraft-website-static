@@ -25,21 +25,13 @@ export default function Contact() {
       component="main"
       sx={{
         backgroundColor: "#fffceb",
-        px: { xs: 2, sm: 4, md: 6, lg: 8 },
+        // px: { xs: 2, sm: 4, md: 6, lg: 8 },
+        px: 10,
         // px: 2,
         py: { xs: 7, md: 10, lg: 12 },
       }}
     >
-      <Grid
-        container
-        spacing={{ xs: 4, md: 6 }}
-        alignItems="center"
-        sx={{
-          width: "100%",
-          maxWidth: 1400,
-          mx: "auto",
-        }}
-      >
+      <Grid container spacing={4}>
         <Grid size={{ xs: 12, md: 5 }}>
           <Typography
             variant="overline"

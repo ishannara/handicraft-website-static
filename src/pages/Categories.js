@@ -12,7 +12,8 @@ import EastIcon from "@mui/icons-material/East";
 import homeDecor from "../assets/images/handicraft-home-decor.jpg";
 import woodenCraft from "../assets/images/wooden-craft.jpg";
 import woodenBag from "../assets/images/wooden-bag.jpg";
-import BasicTabs from "../muiComponent/CustomTabPanel";
+
+import CategoryTabs from "../muiComponent/CustomTabPanel";
 
 const categoryItems = [
   {
@@ -38,7 +39,7 @@ const categoryItems = [
 const Categories = () => {
   return (
     <>
-      <Box sx={{ p: 3 }}>
+      <Box sx={{ p: 3, bgcolor: "#F7F3E8" }}>
         <Grid container spacing={{ xs: 2, sm: 3 }}>
           {categoryItems.map((item) => (
             <Grid size={{ xs: 12, sm: 6, md: 4 }} key={item.title}>
@@ -240,8 +241,9 @@ const Categories = () => {
         </Grid>
       </Box>
 
-      <Box sx={{ mt: { xs: 3, sm: 4 } }}>
-        <BasicTabs />
+      <Box>
+        {/* <BasicTabs /> */}
+        <CategoryTabs />
       </Box>
     </>
   );
