@@ -141,13 +141,15 @@ function Header() {
       >
         <Toolbar
           sx={{
-            minHeight: "80px !important",
-            px: { xs: 2, md: 4 },
+            minHeight: { xs: "70px !important", md: "80px !important" },
+            px: { xs: 2, sm: 3, md: 4 },
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             gap: { xs: 1, md: 2 },
             flexWrap: "wrap",
+            bgcolor: "#FFFFF9",
+            boxSizing: "border-box",
           }}
         >
           {/* Logo */}
@@ -203,13 +205,19 @@ function Header() {
           <Box
             sx={{
               display: "flex",
-              // chhoti screen par nav poori nayi line leta hai
               flex: { xs: "0 0 100%", md: 1 },
-              justifyContent: "center",
+              justifyContent: { xs: "flex-start", md: "center" },
               alignItems: "center",
-              gap: 1,
+              gap: { xs: 0.5, sm: 1, md: 1.5 },
               order: { xs: 3, md: 2 },
+              minWidth: 0,
+              width: "100%",
               overflowX: "auto",
+              overflowY: "hidden",
+              whiteSpace: "nowrap",
+              py: 1,
+              px: { xs: 1, md: 0 },
+              scrollbarWidth: "none",
               "&::-webkit-scrollbar": {
                 display: "none",
               },

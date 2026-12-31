@@ -73,7 +73,6 @@
 // export default Layout;
 
 import { Box } from "@mui/material";
-
 import Header from "./Header";
 import Footer from "../pages/Footer";
 import Home from "../pages/Home";

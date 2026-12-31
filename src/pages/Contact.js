@@ -12,25 +12,47 @@ import {
   Typography,
 } from "@mui/material";
 import { FiSend } from "react-icons/fi";
+import { useFormik } from "formik";
+import { enqueueSnackbar } from "notistack";
 
 import MessageIcon from "@mui/icons-material/Message";
+import { contactValidation } from "../validations/Login-validations";
 
 export default function Contact() {
   const handleSubmit = (event) => {
     event.preventDefault();
   };
 
+  // useFromik
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+      email: "",
+      message: "",
+    },
+    validationSchema: contactValidation,
+    onSubmit: (values) => {
+      enqueueSnackbar("Send to the Owner", {
+        variant: "success",
+        anchorOrigin: { vertical: "bottom", horizontal: "right" },
+        autoHideDuration: 3000,
+      });
+      resetForm();
+    },
+  });
+
+  let { values, errors, handleChange, submitForm, resetForm } = formik;
+
   return (
     <Box
       component="main"
       sx={{
         backgroundColor: "#fffceb",
-        // px: { xs: 2, sm: 4, md: 6, lg: 8 },
         px: 10,
-        // px: 2,
-        py: { xs: 7, md: 10, lg: 12 },
+        py: 8,
       }}
     >
+      {/* left section */}
       <Grid container spacing={4}>
         <Grid size={{ xs: 12, md: 5 }}>
           <Typography
@@ -81,6 +103,7 @@ export default function Contact() {
           </Stack>
         </Grid>
 
+        {/* Send message section and right sec. */}
         <Grid size={{ xs: 12, md: 7 }}>
           <Card
             sx={{
@@ -137,11 +160,14 @@ export default function Contact() {
               >
                 <TextField
                   fullWidth
-                  required
                   size="small"
                   type="text"
                   id="name"
                   name="name"
+                  value={values.name}
+                  onChange={handleChange}
+                  error={typeof errors.name === "string"}
+                  helperText={errors.name}
                   placeholder="Your Name"
                   autoComplete="name"
                   slotProps={{
@@ -157,11 +183,14 @@ export default function Contact() {
 
                 <TextField
                   fullWidth
-                  required
                   size="small"
                   type="email"
                   id="email"
                   name="email"
+                  value={values.email}
+                  onChange={handleChange}
+                  error={typeof errors.email === "string"}
+                  helperText={errors.email}
                   placeholder="Your Email"
                   autoComplete="email"
                   slotProps={{
@@ -177,11 +206,14 @@ export default function Contact() {
 
                 <TextField
                   fullWidth
-                  required
                   multiline
                   rows={4}
                   id="message"
                   name="message"
+                  value={values.message}
+                  onChange={handleChange}
+                  error={typeof errors.message === "string"}
+                  helperText={errors.message}
                   placeholder="Write your message here..."
                   slotProps={{
                     input: {
@@ -225,6 +257,7 @@ export default function Contact() {
                       },
                     },
                   }}
+                  onClick={submitForm}
                 >
                   Send message
                 </Button>

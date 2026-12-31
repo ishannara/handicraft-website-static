@@ -1,18 +1,18 @@
-import React from "react";
 import { Grid, Typography, Box, CssBaseline, Button } from "@mui/material";
 
 import handicraft_ele from "../assets/images/made_hande_elephant.png";
 
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import VolunteerActivismIcon from "@mui/icons-material/VolunteerActivism";
-
-// import homeDecor from "../assets/images/handicraft-home-decor.jpg";
-// import woodenCraft from "../assets/images/wooden-craft.jpg";
-// import woodenBag from "../assets/images/wooden-bag.jpg";
-
-// import EastIcon from "@mui/icons-material/East";
+import { useSearchParams } from "react-router-dom";
 
 function Home() {
+  const [, setSearchParams] = useSearchParams();
+  const handleExploreHandicraft = () => {
+    setSearchParams({ tab: "all" }, { replace: true });
+    document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   const features = [
     {
       title: "Small-batch craft",
@@ -31,27 +31,6 @@ function Home() {
       description: "Built on respect",
     },
   ];
-
-  // const categoryItems = [
-  //   {
-  //     heading: "FOR YOUR SPACE",
-  //     title: "Home Decor",
-  //     description: "Object with a story",
-  //     image: homeDecor,
-  //   },
-  //   {
-  //     heading: "MADE BY HAND",
-  //     title: "Wooden Craft",
-  //     description: "Warm, tactile keepsakes",
-  //     image: woodenCraft,
-  //   },
-  //   {
-  //     heading: "CARRY THE CRAFT",
-  //     title: "Wooden Bag",
-  //     description: "Texture for every day",
-  //     image: woodenBag,
-  //   },
-  // ];
 
   return (
     <>
@@ -153,6 +132,7 @@ function Home() {
                     boxShadow: "0 8px 20px rgba(0, 57, 42, 0.25)",
                   },
                 }}
+                onClick={handleExploreHandicraft}
               >
                 Explore the collection
               </Button>
@@ -167,9 +147,9 @@ function Home() {
                 }}
               >
                 <VolunteerActivismIcon sx={{ color: "#9C6B28" }} />
-                <span style={{ fontSize: 15 }}>
+                <Typography component="span" sx={{ fontSize: 15 }}>
                   Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                </span>
+                </Typography>
               </Box>
             </Box>
           </Grid>
